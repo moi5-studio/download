@@ -3,7 +3,7 @@
 moi5 Studio 는 아래 오픈소스 구성요소를 사용합니다. 각 구성요소의 저작권은
 원 저작자에게 있으며, 해당 라이선스 조건에 따라 사용·배포됩니다.
 
-최종 갱신: 2026-11-11
+최종 갱신: 2026-11-28
 
 ---
 
@@ -16,8 +16,8 @@ moi5 Studio 는 아래 오픈소스 구성요소를 사용합니다. 각 구성�
 
 | 항목 | 내용 |
 |---|---|
-| 빌드 | `b10777` (win-cpu-x64, ggml-org 공식 릴리스) |
-| 출처 | https://github.com/ggml-org/llama.cpp/releases/tag/b10777 |
+| 빌드 | `b12774` = llama.cpp v1.1.0 (win-cpu-x64, ggml-org 공식 릴리스 · 2026-11-28 교체, 이전 b12359) |
+| 출처 | https://github.com/ggml-org/llama.cpp/releases/tag/b12774 |
 | 라이선스 | MIT |
 | 저작권 | Copyright (c) 2023-2026 The ggml authors |
 | 원문 위치 | `engine/LICENSE-llama.cpp` |
@@ -36,6 +36,35 @@ moi5 Studio 는 아래 오픈소스 구성요소를 사용합니다. 각 구성�
 | 원문 위치 | `engine/LICENSE-LLVM-OpenMP` |
 
 > Apache-2.0 은 라이선스 사본 제공과 **NOTICE 파일 유지**를 요구합니다.
+
+### whisper.cpp — 음성 받아쓰기 엔진 (2026-11-25 추가)
+
+| 항목 | 내용 |
+|---|---|
+| 버전 | 1.9.4 (ggml-org 공식 Windows 빌드 · BLAS 판) |
+| 출처 | https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.4 |
+| 라이선스 | MIT |
+| 저작권 | Copyright (c) 2023-2026 The ggml authors |
+| 원문 위치 | `engine/LICENSE-whisper.cpp` |
+
+포함 파일: `engine/whisper/whisper-cli.exe`, `whisper-server.exe`, `whisper.dll`, `ggml*.dll`.
+받아쓰기 **모델 파일**(ggml-base.bin · ggml-small.bin, MIT)은 설치본에 넣지 않고 사용자가 설정에서 받습니다.
+
+### OpenBLAS — whisper.cpp 의 행렬 계산 (2026-11-25 추가)
+
+| 항목 | 내용 |
+|---|---|
+| 버전 | 0.3.29 (`engine/whisper/libopenblas.dll`) |
+| 출처 | https://github.com/OpenMathLib/OpenBLAS |
+| 라이선스 | BSD-3-Clause |
+| 원문 위치 | `engine/LICENSE-OpenBLAS` |
+| 함께 묶인 것 | GCC 9.3.0 런타임(libgfortran · libgcc), libquadmath, mingw-w64 winpthreads — 모두 `libopenblas.dll` 안에 정적으로 들어 있음 |
+
+> BSD-3-Clause 는 바이너리로 재배포할 때 저작권 표시·조건·면책 문구를 함께 넣을 것을 요구합니다.
+
+- GCC 런타임(libgfortran · libgcc)은 GPL-3.0 에 GCC 런타임 라이브러리 예외(3.1)가 붙어 있어, 이 프로그램과 함께 어떤 조건으로든 배포할 수 있습니다.
+- libquadmath 는 GNU LGPL 2.1(이상)입니다. 원문: `engine/LICENSE-libquadmath-LGPL-2.1`. `engine/whisper/libopenblas.dll` 은 같은 이름의 다른 빌드로 바꿔 쓸 수 있으며, OpenBLAS 0.3.29 소스(https://github.com/OpenMathLib/OpenBLAS/releases/tag/v0.3.29)와 GCC 9.3.0 소스(https://ftp.gnu.org/gnu/gcc/gcc-9.3.0/)로 다시 만들 수 있습니다. 요청하시면 이 판을 배포한 날부터 3년 동안 해당 소스를 제공합니다(moi5.com 문의 양식).
+- mingw-w64 winpthreads 의 저작권 표시와 허가 문구는 `engine/LICENSE-winpthreads` 에 있습니다.
 
 ### pypdf — PDF 본문 추출
 
@@ -76,7 +105,10 @@ moi5 Studio 는 아래 오픈소스 구성요소를 사용합니다. 각 구성�
 | PyYAML | 6.0.3 | MIT | `LICENSE-python-PyYAML.txt` |
 | youtube-transcript-api | 1.2.4 | MIT | `LICENSE-python-youtube-transcript-api.txt` |
 | pypdf | 6.21.4 | BSD-3-Clause | `LICENSE-pypdf.txt` (위 항목) |
+| pypdfium2 (PDFium 포함 · 스캔 PDF 를 그림으로 바꿔 윈도 OCR 에 넘김 · 2026-11-25) | 5.15.2 | Apache-2.0 또는 BSD-3-Clause · PDFium 은 BSD-3-Clause 외 | `LICENSE-python-pypdfium2.txt` |
 
+- 이 소프트웨어의 일부는 Independent JPEG Group의 작업에 바탕을 둡니다(This software is based in part on the work of the Independent JPEG Group). — Pillow · pypdfium2(PDFium) 포함
+- 이 소프트웨어의 일부는 저작권 © 2006-2026 The FreeType Project (www.freetype.org)에 있습니다. All rights reserved. — Pillow · pypdfium2(PDFium) 포함
 - 파이썬 런타임에 함께 든 expat · mpdecimal · zlib · SQLite · xz 등의 조건은 Python 공식 고지에 있습니다:
   https://docs.python.org/3.12/license.html#licenses-and-acknowledgements-for-incorporated-software
 - Microsoft Visual C++ 런타임(`vcruntime140.dll` 등)은 Microsoft 재배포 허용 파일입니다.
